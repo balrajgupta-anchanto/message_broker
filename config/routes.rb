@@ -10,7 +10,11 @@ Rails.application.routes.draw do
   # Render dynamic PWA files from app/views/pwa/*
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  post 'publish_message' => 'brokers/get_message'
+  resources :brokers do
+    collection do
+      post 'publish_message'
+      post 'subscribe_to_topic'
+    end
 
   # Defines the root path route ("/")
   # root "posts#index"
