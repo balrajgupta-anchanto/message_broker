@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-  resources :brokers
   resources :publishers
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -15,6 +14,7 @@ Rails.application.routes.draw do
       post 'publish_message'
       post 'subscribe_to_topic'
     end
+  end
 
   # Defines the root path route ("/")
   # root "posts#index"
