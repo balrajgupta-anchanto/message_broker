@@ -15,12 +15,14 @@ class BrokersController < ApplicationController
     payload = {publisher: publisher, message: message, topic: topic}
     list.each do |sub|
       #Post message
-      response = RestClient.post(url, payload.to_json, headers)
+      response = RestClient.post(sub[:url], payload.to_json, headers)
     end
+    render json: { success: 'Message published successfully' }, status: :ok
   end
 
   def subscribe_to_topic(topic,subscriber,url)
-    Subscribers[topic] << subscriber
+    Subscribers[topic] ||= []
+    Subscribers[topic] << { subscriber: subscriber, url: url }
   end
 
   private
